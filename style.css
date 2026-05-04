@@ -1,0 +1,12 @@
+.card {
+    border: none;
+    border-radius: 12px;
+}
+
+.card-header {
+    font-weight: bold;
+}
+
+pre {
+    font-size: 13px;
+}

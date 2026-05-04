@@ -1,0 +1,150 @@
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<body class="bg-dark text-light">
+
+    <div class="container py-4">
+
+        <h2 class="text-center mb-4">⚙️ Generador Script</h2>
+
+        <div class="mb-3">
+            <input class="form-control" type="file" id="fileInput">
+        </div>
+
+        <div class="row g-3">
+
+            <div class="col-md-6">
+                <div class="card bg-secondary text-light">
+                    <div class="card-header">📄 Datos</div>
+                    <div class="card-body">
+
+                        <input class="form-control mb-2" placeholder="Cliente" id="cliente">
+
+                        <div class="row">
+                            <div class="col">
+                                <input class="form-control mb-2" placeholder="IASI" id="iasi">
+                            </div>
+                            <div class="col">
+                                <input class="form-control mb-2" placeholder="ID Servicio" id="idServicio">
+                            </div>
+                        </div>
+
+
+                        <div class="row">
+                            <div class="col">
+                                <input class="form-control mb-2" placeholder="CRQ" id="crq">
+                            </div>
+                            <div class="col">
+                                <select class="form-select mb-2" id="servicio">
+                                    <option value="">Servicio</option>
+                                    <option value="DATOS">DATOS</option>
+                                    <option value="INTERNET">INTERNET</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <input class="form-control mb-2" placeholder="Acceso" id="acceso">
+                        <input class="form-control mb-2" placeholder="Puerto" id="puerto">
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card bg-secondary text-light">
+                    <div class="card-header">🌐 Capa 2</div>
+                    <div class="card-body">
+
+                        <select class="form-select mb-2" id="tipo">
+                            <option value="NNI3_CRM">Solucion</option>
+                            <option value="NNI3_CRM">NNI3_CRM</option>
+                            <option value="NNI2_CRM">NNI2_CRM</option>
+                            <option value="NNI2_MAP">NNI2_MAP</option>
+                        </select>
+
+                        <div class="row">
+                            <div class="col">
+                                <input class="form-control mb-2" placeholder="AB" id="ab">
+                            </div>
+                            <div class="col">
+                                <input class="form-control mb-2" placeholder="VLAN" id="vlan">
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col">
+                                <select class="form-select mb-2" id="enrutamiento">
+                                    <option value="">Enrutamiento</option>
+                                    <option value="BGP">BGP</option>
+                                    <option value="ESTATICO">ESTATICO</option>
+                                </select>
+                            </div>
+                            <div class="col">
+                                <input class="form-control mb-2" placeholder="ASN" id="asn">
+                            </div>
+                        </div>
+
+                        <input class="form-control mb-2" placeholder="VRF" id="vrf">
+
+                        <input class="form-control mb-2" placeholder="Etiqueta (farcomed_gye_maldonado)" id="etiqueta">
+
+                        
+
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- WAN -->
+            <div class="col-md-6">
+                <div class="card bg-secondary text-light">
+                    <div class="card-header">🔗 Capa 3</div>
+                    <div class="card-body">
+
+                        <input class="form-control mb-2" placeholder="Loopback" id="loopback">
+                        <input class="form-control mb-2" placeholder="Red Pública" id="redPublica">
+                        <input class="form-control mb-2" placeholder="Wan Gateway" id="wanGateway">
+                        <input class="form-control mb-2" placeholder="Wan Cliente" id="wanCliente">
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card bg-secondary text-light">
+                    <div class="card-header">📝 Observaciones</div>
+                    <div class="card-body">
+
+                        <select class="form-select mb-2" id="medio">
+                            <option value="">Medio</option>
+                            <option value="OPTICO">ÓPTICO</option>
+                            <option value="ELECTRICO">ELÉCTRICO</option>
+                        </select>
+
+                        <input class="form-control mb-2" placeholder="Responsable" id="responsable">
+                        <textarea class="form-control" rows="4" id="observaciones"></textarea>
+
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="text-center mt-4">
+            <button class="btn btn-primary me-2" onclick="visualizarScript()">👁️ Visualizar</button>
+            <button class="btn btn-success" onclick="descargarScript()">⬇️ Descargar</button>
+        </div>
+
+        <div id="errores" class="mt-3 text-center"></div>
+
+        <div class="card bg-black text-success mt-4">
+            <div class="card-header">💻 Script</div>
+            <div class="card-body">
+                <pre id="scriptPreview" class="mb-0"></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <script type="module" src="app.js"></script>
+</body>
