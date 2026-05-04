@@ -20,7 +20,8 @@ function obtenerFuncionGeneradora(tipo, servicio, enrutamiento) {
 
     return (
         nni3[nombreFuncion] ||
-        nni2[nombreFuncion]
+        nni2[nombreFuncion] ||
+        nni2map[nombreFuncion]
     );
 }
 
